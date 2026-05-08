@@ -7,38 +7,38 @@ export default function App() {
   const [loading, setLoading] = useState(false);
 
   const scanAI = () => {
-    if (!name) return;
+    if (!name.trim()) return;
 
     setLoading(true);
     setResult(null);
 
     setTimeout(() => {
-
+      // PROFILE TYPES
       const profiles = [
         {
           type: "Ghost Potential 👻",
           color: "#00ff99",
-          text: "Tỉ lệ seen không rep khá cao ",
+          text: "Tỉ lệ seen không rep khá cao 😶",
         },
         {
           type: "Green Flag 💚",
           color: "#00ffcc",
-          text: "Người này có vẻ ổn áp đấy ",
+          text: "Người này có vẻ ổn áp đấy 😳",
         },
         {
           type: "Red Flag 🚩",
           color: "#ff3b81",
-          text: "Bro cẩn thận nha ",
+          text: "Bro cẩn thận nha 💀",
         },
         {
           type: "Manipulator Energy 🧠",
           color: "#ffae00",
-          text: "Có dấu hiệu thao túng cảm xúc ",
+          text: "Có dấu hiệu thao túng cảm xúc 👀",
         },
         {
           type: "Softie Person 🌸",
           color: "#8b5cf6",
-          text: "Nhìn giống kiểu người siêu tình cảm ",
+          text: "Nhìn giống kiểu người siêu tình cảm 😭",
         },
       ];
 
@@ -48,44 +48,90 @@ export default function App() {
         0
       );
 
-      // CHỌN PROFILE
+      // PROFILE
       const profile = profiles[hash % profiles.length];
 
-      // RANDOM THÔNG MINH
-      const randomPercent = (min, max, seed) => {
+      // RANDOM AI STATS
+      const generateStat = (min, max, seed) => {
         return min + ((hash * seed) % (max - min));
       };
 
-      // STATS AI GENERATED
-      const generatedData = {
-        ghost: randomPercent(10, 99, 7),
-        care: randomPercent(20, 100, 13),
-        honest: randomPercent(15, 100, 17),
-        stable: randomPercent(10, 100, 11),
-        reply: randomPercent(5, 100, 5),
+      const stats = {
+        ghost: generateStat(10, 99, 7),
+        care: generateStat(20, 100, 13),
+        honest: generateStat(15, 100, 17),
+        stable: generateStat(10, 100, 11),
+        reply: generateStat(5, 100, 5),
       };
 
-      // AI TIP GENERATED
-      const tips = [
-        "Có dấu hiệu thích rep theo mood 😭",
-        "Khả năng ghost sau 11PM tăng mạnh 💀",
-        "AI phát hiện người này khá khó đoán 😶",
-        "Có vẻ là kiểu người thích attention 👀",
-        "Tỉ lệ trả lời nhanh khi thích ai đó rất cao 😳",
-        "AI đánh giá đây là người khá tình cảm 😌",
+      // AI THOUGHTS
+      const aiThoughts = [
+        "AI phát hiện dấu hiệu overthinking cực mạnh 😭",
+        "Người này có xu hướng rep nhanh lúc mới quen 👀",
+        "Mức độ simp đang tăng bất thường...",
+        "Hệ thống phát hiện emotional damage tiềm ẩn 💀",
+        "AI đánh giá đây là đối tượng khá ổn áp 😳",
+        "Tần suất ghosting nằm trong vùng nguy hiểm 🚨",
+        "Người này có vẻ thích attention 😶",
+        "AI phát hiện tín hiệu mixed signal cực mạnh 💔",
       ];
 
+      // AI QUOTES
+      const aiQuotes = [
+        "Đừng đặt quá nhiều kỳ vọng vào người rep tin nhắn sau 5 tiếng 😭",
+        "Machine learning model detected trust issues.",
+        "Crush này có thể gây sát thương tâm lý diện rộng 💔",
+        "AI predicts a 73% chance of late-night overthinking.",
+        "Green flag detected. Deploy emotional attachment? 😳",
+        "Emotional stability not found ☠️",
+        "AI warning: dễ bị ghost vào lúc đang nghiêm túc nhất.",
+      ];
+
+      // LUCKY NUMBERS
+      const luckyNumbers = [7, 13, 21, 28, 42, 69, 77, 88, 99];
+
+      // RED FLAG LEVEL
+      const levels = [
+        "LOW RISK 🟢",
+        "MODERATE ⚠️",
+        "HIGH RISK 🚨",
+        "EXTREME DANGER ☠️",
+      ];
+
+      const dangerLevel =
+        levels[Math.floor(stats.ghost / 25)];
+
+      // FINAL RESULT
       const finalResult = {
         ...profile,
-        ...generatedData,
-        aiTip: tips[hash % tips.length],
+        ...stats,
+
+        aiTip:
+          aiThoughts[
+            hash % aiThoughts.length
+          ],
+
+        quote:
+          aiQuotes[
+            hash % aiQuotes.length
+          ],
+
+        lucky:
+          luckyNumbers[
+            hash % luckyNumbers.length
+          ],
+
+        level: dangerLevel,
+
+        compatibility:
+          generateStat(30, 100, 19),
       };
 
       setResult(finalResult);
       setLoading(false);
-
     }, 2500);
   };
+
   const renderBar = (label, value, color) => (
     <div className="stat">
       <div className="stat-top">
@@ -121,10 +167,11 @@ export default function App() {
         </h1>
 
         <p className="subtitle">
-          Công nghệ AI tiên tiến nhất để phát hiện red flag 🚩
+          AI-powered emotional scanning system 🚀
         </p>
 
         <div className="search-box">
+
           <input
             type="text"
             placeholder="Nhập tên người ấy..."
@@ -133,8 +180,9 @@ export default function App() {
           />
 
           <button onClick={scanAI}>
-            Scan bằng AI 
+            Scan bằng AI
           </button>
+
         </div>
 
         {loading && (
@@ -151,7 +199,10 @@ export default function App() {
                 <div className="loading-fill"></div>
               </div>
 
-              <p>Đang phân tích hành vi...</p>
+              <p>
+                Đang phân tích hành vi, cảm xúc và lịch sử ghost...
+              </p>
+
             </div>
 
           </div>
@@ -160,8 +211,10 @@ export default function App() {
         {result && (
           <div className="result-layout">
 
+            {/* LEFT CARD */}
             <div className="left-card">
-              <h3>AI SCANNING...</h3>
+
+              <h3>AI ANALYSIS</h3>
 
               <div className="circle done">
                 👻
@@ -181,9 +234,13 @@ export default function App() {
                 ></div>
               </div>
 
-              <p>Đã hoàn tất phân tích</p>
+              <p>
+                Emotional risk detected
+              </p>
+
             </div>
 
+            {/* RIGHT CARD */}
             <div
               className="right-card"
               style={{
@@ -191,8 +248,9 @@ export default function App() {
                 boxShadow: `0 0 30px ${result.color}33`,
               }}
             >
+
               <div className="tag">
-                KẾT QUẢ
+                AI RESULT
               </div>
 
               <h2
@@ -208,21 +266,71 @@ export default function App() {
                 {result.text}
               </p>
 
-              <div className="stats">
-                {renderBar("Tần suất rep tin nhắn", result.reply, result.color)}
-                {renderBar("Mức độ quan tâm", result.care, result.color)}
-                {renderBar("Độ ổn định", result.stable, result.color)}
-                {renderBar("Tính chân thành", result.honest, result.color)}
-                {renderBar("Khả năng ghost", result.ghost, result.color)}
+              {/* EXTRA INFO */}
+              <div className="ai-extra">
+
+                <div className="extra-card">
+                  🎲 Lucky Number:
+                  <strong> {result.lucky}</strong>
+                </div>
+
+                <div className="extra-card">
+                  ⚠️ Risk Level:
+                  <strong> {result.level}</strong>
+                </div>
+
+                <div className="extra-card">
+                  💘 Compatibility Rate:
+                  <strong> {result.compatibility}%</strong>
+                </div>
+
               </div>
+
+              {/* STATS */}
+              <div className="stats">
+
+                {renderBar(
+                  "Tần suất rep tin nhắn",
+                  result.reply,
+                  result.color
+                )}
+
+                {renderBar(
+                  "Mức độ quan tâm",
+                  result.care,
+                  result.color
+                )}
+
+                {renderBar(
+                  "Độ ổn định",
+                  result.stable,
+                  result.color
+                )}
+
+                {renderBar(
+                  "Tính chân thành",
+                  result.honest,
+                  result.color
+                )}
+
+                {renderBar(
+                  "Khả năng ghost",
+                  result.ghost,
+                  result.color
+                )}
+
+              </div>
+
             </div>
 
           </div>
         )}
 
+        {/* AI TIP */}
         <div className="tip-box">
+
           <div className="tip-title">
-            💡 AI TIP FOR YOU
+            💡 AI INSIGHT
           </div>
 
           <p>
@@ -230,10 +338,26 @@ export default function App() {
               ? result.aiTip
               : "AI đang chờ để phân tích người ấy..."}
           </p>
+
         </div>
 
+        {/* AI QUOTE */}
+        {result && (
+          <div className="tip-box">
+
+            <div className="tip-title">
+              🤖 AI PREDICTION
+            </div>
+
+            <p>
+              {result.quote}
+            </p>
+
+          </div>
+        )}
+
         <div className="footer">
-          * Kết quả chỉ mang tính giải trí *
+          * Kết quả chỉ mang tính giải trí • Generated by FPTU AI Club *
         </div>
 
       </div>
